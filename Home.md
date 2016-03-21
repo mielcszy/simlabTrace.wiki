@@ -10,7 +10,8 @@ The firmware consists of two separate modules:
 	The simLAB application is responsible for routing the communication between the card reader and SIMtrace hardware (mobile phone).
 * **SIM reader**  
 Implements a CCID driver (USB Chip/Smart Card Interface Devices) to communicate with a SIM card inserted. It acts as a regular USB card reader.  
-	>> PICTURE here
+
+  >> PICTURE here
 	
 The project is a fork of Tom Schouten's (zwizwa) project (contains many bug fixes and improvements):   https://github.com/zwizwa/at91work/tree/apdu_phone which in turn is based on OsmocomBB project:  
 git://git.gnumonks.org/at91work.git  
@@ -33,14 +34,14 @@ http://www.bplus.com.tw/ExtenderBoard/B31.html
   To get the simlabTrace repository:  
     `git clone https://github.com/tieto/simlabTrace.git`
   
-  **1 Getting GNU Toolchain for ARM**  
+  **1. Getting GNU Toolchain for ARM**  
   We need a GNU ARM toolchain to compile our firmware.  
   The toolchain can be build using the procedure described on the following page:  
   http://bb.osmocom.org/trac/wiki/GnuArmToolchain  
   You can also used some pre-compiled toolchains but not all of them may produce a working firmware.  
   The latest tested/working version of GCC is **4.8.2**.  
 
-  **2 Compiling the firmware**  
+  **2. Compiling the firmware**  
   ```
   $ cd simlabTrace/sim_forwarder
   $ make
