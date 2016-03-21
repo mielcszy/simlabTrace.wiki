@@ -1,43 +1,46 @@
 simlabTrace
 =================
-**simlabTrace** is a software (firmware) for the SIMtrace hardware (based on AT91SAM7).  
+**simlabTrace** is a software (firmware) for the SIMtrace hardware based on AT91SAM7.  
 Please see http://bb.osmocom.org/trac/wiki/SIMtrace for more details about the SIMtrace.  
 The firmware consists of two separate modules:
-* **SIM reader**  
-Implements a CCID driver (USB Chip/Smart Card Interface Devices) to communicate with a SIM card inserted. It acts as a regular USB card reader.
 * **SIM forwarder**  
 	Implements a CDC driver (USB Communication Device Class) to communicate with a mobile phone connected to the SIMtrace hardware using Flex-PCB cable.
 	The communication between the SIMtrace and the mobile phone takes place on the USART/ISO7816 interface. 
 	Data from the USART interface are forwarded via USB to the PC (both ways). A program called simLAB (link) can handle such communication on the PC side and allows modification of APDU exchanged between a mobile phone (Mobile Equipment) and a SIM card. The SIM card should be connected using any external Smart Card Reader (should NOT be inserted into the SIMtrace slot).
 	The simLAB application is responsible for routing the communication between the card reader and SIMtrace hardware (mobile phone).
-
+* **SIM reader**  
+Implements a CCID driver (USB Chip/Smart Card Interface Devices) to communicate with a SIM card inserted. It acts as a regular USB card reader.  
 	>> PICTURE here
 	
-The project is a fork of Tom Schouten's (zwizwa) project (contains many bug fixes and improvements):    
-https://github.com/zwizwa/at91work/tree/apdu_phone  
-which in turn is based on OsmocomBB project:  
+The project is a fork of Tom Schouten's (zwizwa) project (contains many bug fixes and improvements):   https://github.com/zwizwa/at91work/tree/apdu_phone which in turn is based on OsmocomBB project:  
 git://git.gnumonks.org/at91work.git  
 git://git.osmocom.org/openpcd
 
-### Getting the firmware
-#### 1. Download pre-compiled firmware
-  + SIM reader, version: 1.0 (link)
-  + SIM forwarder, version: 1.0 (link) 
+### Getting the hardware
++ The SIMtrace can be bought at:  
+http://shop.sysmocom.de/products/simtrace
++ Flex-PCB cables and SIM adapters can be bought at:  
+http://www.bplus.com.tw/ExtenderBoard/B31.html  
 
-#### 2. Building the firmware (under Linux)
+### Getting the firmware
+#### Download pre-compiled firmware
+  + SIM forwarder, version: 1.0 (link) 
+  + SIM reader, version: 1.0 (link)  
+
+#### Building the firmware (under Linux)
   Each of mentioned modules (reader and forwarder) is placed in a separate directory and has its own Makefile.  
   The procedure of compiling and flashing firmware is the same for both modules and will be described based on the SIM forwarder part.  
   To get the simlabTrace repository:  
     `git clone https://github.com/tieto/simlabTrace.git`
   
-  **2.1 Getting GNU Toolchain for ARM**  
+  **1 Getting GNU Toolchain for ARM**  
   We need a GNU ARM toolchain to compile our firmware.  
   The toolchain can be build using the procedure described on the following page:  
   http://bb.osmocom.org/trac/wiki/GnuArmToolchain  
   You can also used some pre-compiled toolchains but not all of them may produce a working firmware.  
   The latest tested/working version of GCC is **4.8.2**.  
 
-  **2.2 Compiling the firmware**  
+  **2 Compiling the firmware**  
   ```
   $ cd simlabTrace/sim_forwarder
   $ make
@@ -61,10 +64,6 @@ git://git.osmocom.org/openpcd
 No warranty
 =======
 The program is provided "as is" without warranty of any kind. 
-
-License
-=======
-GNU GPL v2
 
 Credits
 =======
