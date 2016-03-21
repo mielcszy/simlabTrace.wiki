@@ -38,17 +38,17 @@ git://git.osmocom.org/openpcd
   The latest tested/working version of GCC is **4.8.2**.  
 
   **2.2 Compiling the firmware**  
-    ```
-    $ cd simlabTrace/sim_forwarder
-    $ make
-    ```  
-    The output firmware will be placed in the 'bin' directory (as .bin and .elf file).  
+  ```
+  $ cd simlabTrace/sim_forwarder
+  $ make
+  ```  
+  The output firmware will be placed in the 'bin' directory (as .bin and .elf file).  
 
 ### Flashing the firmware over USB
   SIMtrace usually comes with the DFU bootloader (Device Firmware Upgrade) already installed. In case of problems with DFU on the device please use the SAM-BA bootloader as it is described on: http://bb.osmocom.org/trac/wiki/SIMtrace/Firmware  
 
   **1. Install dfu-util** - the host (computer) side of the USB DFU protocol.  
-  `sudo apt-get install dfu-util`  
+  `$ sudo apt-get install dfu-util`  
   You can also visit the http://dfu-util.sourceforge.net/ website for more details.
  
   **2. Enter DFU mode**  
@@ -56,7 +56,7 @@ git://git.osmocom.org/openpcd
 
   **3. Flash the device**  
   Use the following command:  
-  `sudo dfu-util -d 16c0:0762 -a0 -D bin/sim-forwarder-at91sam7s128-flash_dfu.bin -R`  
+  `$ sudo dfu-util -d 16c0:0762 -a0 -D bin/sim-forwarder-at91sam7s128-flash_dfu.bin -R`  
 
 No warranty
 =======
