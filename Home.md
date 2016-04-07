@@ -59,8 +59,8 @@ http://www.bplus.com.tw/ExtenderBoard/B31.html
   Press the BOOTLOADER button while plugging in the USB to flash the device using DFU. The red LED should turn on.  
 
   **3. Flash the device**  
-  Use the following command:  
-  `$ sudo dfu-util -d 16c0:0762 -a0 -D bin/sim-forwarder-at91sam7s128-flash_dfu.bin -R`  
+  Use the following command (from sim_forwarder dir):  
+  `$ sudo dfu-util -d 16c0:0762 -a0 -D bin/sim_forwarder-simtrace-at91sam7s128-flash_dfu.bin -R`  
 
 No warranty
 =======
