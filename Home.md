@@ -60,7 +60,7 @@ http://www.bplus.com.tw/ExtenderBoard/B31.html
 
   **3. Flash the device**  
   Use the following command (from sim_forwarder dir):  
-  `$ sudo dfu-util -d 16c0:0762 -a0 -D bin/sim_forwarder-simtrace-at91sam7s128-flash_dfu.bin -R`  
+  `$ sudo dfu-util -R -a0 -D bin/sim_forwarder-simtrace-at91sam7s128-flash_dfu.bin`  
 
 No warranty
 =======
